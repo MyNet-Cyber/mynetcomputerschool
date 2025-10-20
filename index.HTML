@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mynet Computer School — Introduction to Computers</title>
+  <meta name="description" content="Introduction to Computers course at Mynet Computer School — foundational skills in Microsoft Office, web design, cybersecurity, AI and more." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#6ee7b7;--muted:#94a3b8;--glass: rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; margin:0; background:linear-gradient(180deg,#071021 0%, #071b2f 60%); color:#e6eef6; -webkit-font-smoothing:antialiased;}
+    .container{max-width:1100px;margin:48px auto;padding:24px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#2563eb,#7c3aed);box-shadow:0 6px 18px rgba(124,58,237,0.18)}
+    .logo svg{filter:drop-shadow(0 6px 14px rgba(0,0,0,0.5))}
+    .school{line-height:1}
+    .school h1{margin:0;font-size:clamp(18px,2.2vw,22px);font-weight:700}
+    .school p{margin:0;color:var(--muted);font-size:13px}
+
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:stretch;margin-top:28px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px;padding:22px;box-shadow:0 8px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+
+    .intro h2{margin:0 0 8px 0;font-size:28px}
+    .intro p{color:var(--muted);line-height:1.5}
+
+    .highlights{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .pill{background:var(--glass);padding:8px 12px;border-radius:999px;color:var(--accent);font-weight:600;font-size:13px}
+
+    .enroll{background:linear-gradient(90deg,#06b6d4,#7c3aed);color:#041024;padding:14px 18px;border-radius:12px;border:none;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(124,58,237,0.18)}
+
+    .sidebar .meta{display:flex;flex-direction:column;gap:12px}
+    .meta .box{background:rgba(255,255,255,0.02);padding:14px;border-radius:10px}
+    .meta strong{display:block;font-size:18px}
+    .meta p{margin:6px 0 0;color:var(--muted)}
+
+    .outline{margin-top:28px;display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .module{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .module h3{margin:0 0 8px 0}
+    .module ul{margin:0;padding-left:18px;color:var(--muted)}
+    .module li{margin:6px 0}
+
+    footer{margin-top:36px;padding:18px;border-radius:12px;background:transparent;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* responsive */
+    @media (max-width:980px){.hero{grid-template-columns:1fr;}.outline{grid-template-columns:1fr}}
+    @media (max-width:540px){.container{padding:16px;margin:18px auto}}
+
+    /* small interactions */
+    .toggle{cursor:pointer;user-select:none}
+    .hidden{display:none}
+
+    /* form modal */
+    .modal-bg{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center}
+    .modal{background:#041024;padding:22px;border-radius:12px;width:clamp(300px,90%,520px);box-shadow:0 14px 40px rgba(2,6,23,0.8)}
+    .modal h4{margin:0 0 8px}
+    .field{display:flex;flex-direction:column;margin-bottom:10px}
+    .field input,.field textarea{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    .actions{display:flex;gap:10px;justify-content:flex-end}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="3" width="18" height="18" rx="4" fill="white" fill-opacity="0.06"/>
+            <path d="M7 16V8l5 4 5-4v8" stroke="white" stroke-opacity="0.9" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="school">
+          <h1>Mynet Computer School</h1>
+          <p>Introduction to Computers — Course Overview</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#outline">Course Outline</a>
+        <a href="#objectives">Objectives</a>
+        <a href="#enrol">Enroll</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-labelledby="intro">
+      <div class="card intro">
+        <h2 id="intro">Introduction to Computers</h2>
+        <p>This course gives learners practical, hands-on foundation skills in everyday computing — from Microsoft Office and Google Workspace to web design, cybersecurity basics, and an approachable introduction to artificial intelligence.</p>
+
+        <div class="highlights" aria-hidden>
+          <span class="pill">Beginner Friendly</span>
+          <span class="pill">Hands-on Labs</span>
+          <span class="pill">Certificate on Completion</span>
+          <span class="pill">Small Class Sizes</span>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+          <button class="enroll" onclick="openEnroll()">Enroll Now</button>
+          <button class="pill" onclick="scrollToOutline()">View Outline</button>
+        </div>
+
+        <article id="objectives" style="margin-top:20px">
+          <h3 style="margin-bottom:6px">Course Objective</h3>
+          <p style="color:var(--muted);margin:0">This course is designed to provide learners with foundational computer skills and practical knowledge in essential digital tools, productivity software, internet use, and emerging technologies such as web design, cybersecurity, and artificial intelligence.</p>
+        </article>
+      </div>
+
+      <aside class="card sidebar">
+        <div class="meta">
+          <div class="box">
+            <strong>Duration</strong>
+            <p>8–12 weeks (flexible schedules)</p>
+          </div>
+          <div class="box">
+            <strong>Format</strong>
+            <p>In-person or online blended learning</p>
+          </div>
+          <div class="box">
+            <strong>Level</strong>
+            <p>Beginner to Intermediate</p>
+          </div>
+          <div class="box">
+            <strong>Contact</strong>
+            <p>info@mynetcomputerschool.example | +254 700 000000</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="outline" class="outline" aria-labelledby="outline-heading">
+
+      <div class="module card">
+        <h3>1. Introduction to Computers</h3>
+        <ul>
+          <li>Overview of Computers and Their Uses</li>
+          <li>Components of a Computer System</li>
+          <li>Computer Architecture and Functions</li>
+          <li>The Booting Process</li>
+          <li>Understanding Computer Hardware &amp; Software</li>
+          <li>File Management and Data Storage</li>
+          <li>Transferring Files Between Devices</li>
+          <li>Basic Computer Maintenance and Troubleshooting</li>
+        </ul>
+      </div>
+
+      <div class="module card">
+        <h3>2. Microsoft Office Suite</h3>
+        <ul>
+          <li>Microsoft Word: Document creation, formatting, editing, and printing</li>
+          <li>Microsoft Excel: Data entry, formulas, charts, and data analysis</li>
+          <li>Microsoft Access: Database creation and management</li>
+          <li>Microsoft PowerPoint: Designing professional presentations</li>
+          <li>Microsoft Publisher: Desktop publishing and design fundamentals</li>
+        </ul>
+      </div>
+
+      <div class="module card">
+        <h3>3. The Internet and Online Communication</h3>
+        <ul>
+          <li>Introduction to the Internet and Web Browsers</li>
+          <li>Email Communication and Etiquette</li>
+          <li>Online Safety and Responsible Use</li>
+          <li>Cloud Computing Basics</li>
+          <li>Using Search Engines Effectively</li>
+        </ul>
+      </div>
+
+      <div class="module card">
+        <h3>4. Google Workspace (Google Docs and More)</h3>
+        <ul>
+          <li>Google Docs – Creating and Sharing Documents</li>
+          <li>Google Sheets – Data Organization and Analysis</li>
+          <li>Google Slides – Online Presentations</li>
+          <li>Google Forms – Surveys and Data Collection</li>
+          <li>Google Drive – File Storage and Collaboration</li>
+        </ul>
+      </div>
+
+      <div class="module card">
+        <h3>5. Introduction to Web Design</h3>
+        <ul>
+          <li>Understanding the Basics of Websites and Webpages</li>
+          <li>HTML and CSS Fundamentals</li>
+          <li>Creating Simple Web Pages</li>
+          <li>Introduction to Web Hosting and Domain Names</li>
+          <li>Website Design Principles and Best Practices</li>
+        </ul>
+      </div>
+
+      <div class="module card">
+        <h3>6. Introduction to Cybersecurity</h3>
+        <ul>
+          <li>Understanding Cyber Threats and Attacks</li>
+          <li>Safe Internet Practices</li>
+          <li>Data Protection and Privacy</li>
+          <li>Password Security and Authentication</li>
+          <li>Introduction to Antivirus and Firewalls</li>
+        </ul>
+      </div>
+
+      <div class="module card">
+        <h3>7. Introduction to Artificial Intelligence (AI)</h3>
+        <ul>
+          <li>What is Artificial Intelligence?</li>
+          <li>Real-world Applications of AI</li>
+          <li>Introduction to Machine Learning and Automation</li>
+          <li>AI Tools in Everyday Life</li>
+          <li>The Future of AI and Career Opportunities</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <footer>
+      <div>
+        <strong>Mynet Computer School</strong>
+        <div style="color:var(--muted)">Empowering learners with practical digital skills.</div>
+      </div>
+      <div style="color:var(--muted)">© Mynet Computer School — All rights reserved</div>
+    </footer>
+  </div>
+
+  <!-- Enrollment Modal -->
+  <div id="modalBg" class="modal-bg" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <h4>Enroll — Introduction to Computers</h4>
+      <p style="color:var(--muted);margin-top:0;margin-bottom:12px">Fill your details and we'll contact you with available start dates.</p>
+      <div class="field"><label class="sr-only">Full name</label><input id="name" placeholder="Full name"/></div>
+      <div class="field"><input id="email" placeholder="Email address"/></div>
+      <div class="field"><input id="phone" placeholder="Phone number"/></div>
+      <div class="field"><textarea id="note" rows="3" placeholder="Any message (optional)"></textarea></div>
+      <div class="actions">
+        <button class="pill" onclick="closeEnroll()">Cancel</button>
+        <button class="enroll" onclick="submitEnroll()">Submit Application</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function scrollToOutline(){document.getElementById('outline').scrollIntoView({behavior:'smooth',block:'start'})}
+    function openEnroll(){document.getElementById('modalBg').style.display='flex';document.getElementById('modalBg').setAttribute('aria-hidden','false')}
+    function closeEnroll(){document.getElementById('modalBg').style.display='none';document.getElementById('modalBg').setAttribute('aria-hidden','true')}
+    function submitEnroll(){
+      const name=document.getElementById('name').value.trim();
+      const email=document.getElementById('email').value.trim();
+      const phone=document.getElementById('phone').value.trim();
+      if(!name||!email){alert('Please provide at least your name and email.');return}
+      // fake submit: show thank you
+      closeEnroll();
+      alert('Thanks ' + name + '! Your enrollment request has been received. We\'ll contact you soon.');
+    }
+
+    // keyboard accessibility: close modal on Esc
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeEnroll()}})
+  </script>
+</body>
+</html>
